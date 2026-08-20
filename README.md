@@ -21,6 +21,18 @@ casse, placeholders, bornes géo, code postal).
 
 ## 🧱 Démarche
 
+```mermaid
+flowchart LR
+    RAW[("CSV brut<br/>50 000 lignes")] --> PROFIL["Profilage<br/>manquants, casse, doublons"]
+    PROFIL --> RULES["Règles de nettoyage<br/>Pandas + SQL"]
+    RULES --> TESTS{"8 tests qualité"}
+    TESTS -->|8/8 PASS| CLEAN[("Donnée fiable<br/>+ resolution_hours")]
+    CLEAN --> REPORT["Rapport avant/après"]
+
+    style CLEAN fill:#137A8B,color:#fff
+    style RAW fill:#E4A93C,color:#1a1a1a
+```
+
 1. **Profilage** du brut : valeurs manquantes, doublons, casse, dates, coordonnées.
 2. **Règles de nettoyage** (chacune justifiée) — voir [`src/clean.py`](src/clean.py) :
    typage, trim, casse Title Case, placeholders → NA, imputation ville←borough,
