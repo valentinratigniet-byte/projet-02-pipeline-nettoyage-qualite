@@ -1,5 +1,7 @@
 # Projet 02 — Pipeline de nettoyage & qualité de données
 
+[![CI](https://github.com/valentinratigniet-byte/projet-02-pipeline-nettoyage-qualite/actions/workflows/ci.yml/badge.svg)](https://github.com/valentinratigniet-byte/projet-02-pipeline-nettoyage-qualite/actions/workflows/ci.yml)
+
 > Le nettoyage, c'est **~80 % du travail réel** en data. Ce projet prend un jeu
 > public volontairement sale (**NYC 311**), le profile, le nettoie (règles
 > justifiées), et **prouve** la fiabilité en sortie via des tests automatisés et un
