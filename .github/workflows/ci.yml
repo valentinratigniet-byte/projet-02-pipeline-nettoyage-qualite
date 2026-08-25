@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * 1"  # rejoué chaque lundi : dépend de l'API NYC Open Data (source externe)
+
+jobs:
+  quality-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Télécharger l'extrait NYC 311 (open data, sans authentification)
+        run: |
+          python - <<'PY'
+          import urllib.request
+          cols = "unique_key,created_date,closed_date,agency,agency_name,complaint_type,descriptor,incident_zip,city,borough,status,latitude,longitude"
+          url = "https://data.cityofnewyork.us/resource/erm2-nwe9.csv?$select=" + cols + "&$limit=50000"
+          urllib.request.urlretrieve(url, "data/nyc311_raw.csv")
+          PY
+
+      - name: Nettoyer + tester + générer le rapport
+        run: python src/run_pipeline.py
+
+      - name: Vérifier que les 8 tests qualité passent tous
+        run: |
+          python - <<'PY'
+          import re
+          text = open("docs/rapport-qualite.md", encoding="utf-8").read()
+          m = re.search(r"\*\*(\d+)/(\d+) tests passent\.\*\*", text)
+          passed, total = int(m.group(1)), int(m.group(2))
+          print(f"{passed}/{total} tests qualité")
+          assert passed == total, f"{total - passed} test(s) qualité en échec"
+          PY
