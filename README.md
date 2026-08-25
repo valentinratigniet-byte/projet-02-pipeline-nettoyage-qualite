@@ -98,5 +98,5 @@ versionnés (voir `.gitignore`) ; le script de téléchargement ci-dessus les r�
 
 ---
 
-*Projet 02 du [Portfolio Data](../). La compétence « 80 % du job » : rendre une
+*Projet 02 du [Portfolio Data](https://github.com/valentinratigniet-byte). La compétence « 80 % du job » : rendre une
 donnée fiable et le prouver.*

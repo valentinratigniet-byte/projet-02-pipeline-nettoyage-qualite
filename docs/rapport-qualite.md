@@ -7,11 +7,11 @@ Extrait de 50,000 lignes. Généré par `src/run_pipeline.py`.
 | Indicateur | Avant | Après |
 |---|---:|---:|
 | Lignes | 50000 | 50000 |
-| Villes en MAJUSCULES | 46280 | 0 |
-| borough 'Unspecified' | 54 | 0 |
-| Clôture avant création | 17 | 0 |
+| Villes en MAJUSCULES | 46621 | 0 |
+| borough 'Unspecified' | 51 | 0 |
+| Clôture avant création | 36 | 0 |
 | Coordonnées hors NYC | 0 | 0 |
-| city manquante (%) | 7.4 | 0.1 |
+| city manquante (%) | 6.8 | 0.1 |
 | lignes dupliquées | 0 | 0 |
 
 ## Tests de qualité automatisés (sortie)
