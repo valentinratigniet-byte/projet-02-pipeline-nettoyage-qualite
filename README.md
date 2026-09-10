@@ -28,7 +28,7 @@ flowchart LR
     RAW[("CSV brut<br/>50 000 lignes")] --> PROFIL["Profilage<br/>manquants, casse, doublons"]
     PROFIL --> RULES["Règles de nettoyage<br/>Pandas + SQL"]
     RULES --> TESTS{"8 tests qualité"}
-    TESTS -->|8/8 PASS| CLEAN[("Donnée fiable<br/>+ resolution_hours")]
+    TESTS -- "8/8 PASS" --> CLEAN[("Donnée fiable<br/>+ resolution_hours")]
     CLEAN --> REPORT["Rapport avant/après"]
 
     style CLEAN fill:#137A8B,color:#fff
