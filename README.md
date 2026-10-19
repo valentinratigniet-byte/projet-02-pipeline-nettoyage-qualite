@@ -9,6 +9,8 @@
 
 Données : **NYC 311 Service Requests** (open data), extrait de 50 000 lignes.
 
+🗺️ **[Schéma du dépôt (GitDiagram)](https://gitdiagram.com/valentinratigniet-byte/projet-02-pipeline-nettoyage-qualite)** : vue d'ensemble générée automatiquement à partir du code.
+
 ## 🔎 Résultat — avant / après (voir [docs/rapport-qualite.md](docs/rapport-qualite.md))
 
 | Indicateur | Avant | Après |
